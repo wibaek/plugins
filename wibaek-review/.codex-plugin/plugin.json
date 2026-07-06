@@ -17,7 +17,7 @@
     "diff-review",
     "deep-review"
   ],
-  "skills": "./skills/wibaek-review/",
+  "skills": "./skills/",
   "interface": {
     "displayName": "Wibaek Review",
     "shortDescription": "Architecture-first engineering review workflows",

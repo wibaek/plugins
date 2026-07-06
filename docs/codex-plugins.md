@@ -13,9 +13,8 @@ wibaek-review/
   .codex-plugin/
     plugin.json
   skills/
-    wibaek-review/
-      wibaek-review-scan/
-        SKILL.md
+    wibaek-review-scan/
+      SKILL.md
 ```
 
 `plugin.json`의 `skills` 필드는 plugin root 기준 상대 경로다.
@@ -25,7 +24,7 @@ wibaek-review/
   "name": "wibaek-review",
   "version": "0.1.0",
   "description": "Engineering review workflows",
-  "skills": "./skills/wibaek-review/"
+  "skills": "./skills/"
 }
 ```
 
@@ -100,17 +99,22 @@ wibaek/personal-skills
     superpowers/
 
 wibaek/plugins
+  .claude-plugin/
+    marketplace.json
   .agents/
     plugins/
       marketplace.json
   wibaek-review/
+    .claude-plugin/
+      plugin.json
     .codex-plugin/
       plugin.json
     skills/
-      wibaek-review/
+      wibaek-review-scan/
+        SKILL.md
 ```
 
-`wibaek/skills`와 `wibaek/personal-skills`는 skill source of truth다. `wibaek/plugins`는 Codex plugin marketplace와 plugin bundle 배포용 repo다.
+`wibaek/skills`와 `wibaek/personal-skills`는 skill source of truth다. `wibaek/plugins`는 Codex와 Claude Code plugin marketplace, 그리고 plugin bundle 배포용 repo다.
 
 ## 왜 Plugin Bundle을 따로 둔다
 
@@ -121,8 +125,10 @@ Marketplace manifest만 `wibaek/plugins`에 두고 실제 plugin content를 `wib
 ```text
 wibaek/plugins
   .agents/plugins/marketplace.json
+  .claude-plugin/marketplace.json
   wibaek-review/.codex-plugin/plugin.json
-  wibaek-review/skills/wibaek-review/...
+  wibaek-review/.claude-plugin/plugin.json
+  wibaek-review/skills/...
 ```
 
 ## 업데이트 흐름
@@ -134,7 +140,9 @@ wibaek/plugins
 
 ```text
 jq . .agents/plugins/marketplace.json
+jq . .claude-plugin/marketplace.json
 jq . wibaek-review/.codex-plugin/plugin.json
+jq . wibaek-review/.claude-plugin/plugin.json
 ```
 
 5. `wibaek/plugins` repo를 commit/push한다.
@@ -157,3 +165,21 @@ Plugin root와 marketplace root는 다르다. Marketplace root는 `.agents/plugi
 `openai.yaml`은 현재 이 repo 운영에 필요하지 않으므로 추가하지 않는다.
 
 Raw skill 배포와 plugin marketplace 배포를 섞지 않는다. skill source repo는 원본 관리용이고, plugin repo는 Codex marketplace에서 설치 가능한 bundle 관리용이다.
+
+## Claude Code 병행 배포
+
+Claude Code marketplace manifest는 repo root의 `.claude-plugin/marketplace.json`에 둔다.
+
+```text
+wibaek/plugins
+  .claude-plugin/
+    marketplace.json
+  wibaek-review/
+    .claude-plugin/
+      plugin.json
+    skills/
+      wibaek-review-scan/
+        SKILL.md
+```
+
+Claude Code는 plugin root의 `skills/<skill-name>/SKILL.md` 구조를 그대로 읽는다. 같은 `skills/` 디렉터리를 Codex와 Claude Code가 공유하도록 Codex plugin manifest의 `skills` 값도 `./skills/`로 맞춘다.

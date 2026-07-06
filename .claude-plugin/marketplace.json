@@ -1,0 +1,14 @@
+{
+  "name": "wibaek-plugins",
+  "owner": {
+    "name": "Wibaek Park",
+    "email": "devmuromi@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "wibaek-review",
+      "source": "./wibaek-review",
+      "description": "Architecture-first engineering review workflows"
+    }
+  ]
+}

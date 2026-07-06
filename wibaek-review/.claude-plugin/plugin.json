@@ -1,0 +1,12 @@
+{
+  "name": "wibaek-review",
+  "description": "Engineering Review Workflows for Code, Architecture, and System Design",
+  "version": "0.1.0",
+  "author": {
+    "name": "Wibaek Park",
+    "email": "devmuromi@gmail.com"
+  },
+  "homepage": "https://github.com/wibaek/plugins",
+  "repository": "https://github.com/wibaek/plugins",
+  "license": "MIT"
+}
