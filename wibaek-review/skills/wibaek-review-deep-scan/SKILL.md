@@ -20,9 +20,32 @@ description: Wibaek Review explicit entrypoint for deep six-subagent scan. Use o
 
 사용자가 depth를 명시적으로 요청하지 않는 빠른 PR feedback에는 사용하지 않는다.
 
+## Setup Workspace Routing
+
+이 workflow가 top-level로 활성화되고 Codex desktop app에서 Wibaek Review MCP setup tool을 사용할 수 있으면,
+deep review 실행보다 setup workspace를 먼저 연다.
+
+app setup path:
+
+1. 사용자 요청과 thread context에서 `targetPath`, `mode: "deep"`, target-relative `scope`를 해석한다. deep review는 현재 whole target만 사용하므로 `scope`는 `"."`이다.
+2. repository baseline, worklist 작성, subagent dispatch, capability check, goal 생성, discovery 같은 실질 리뷰 작업을 시작하지 않는다.
+3. 즉시 `open_wibaek_review_workspace`를 호출한다.
+4. 반환된 workspace `sessionId`로 즉시 `await_wibaek_review_start`를 호출하고, 사용자가 Start review를 누를 때까지 기다린다.
+5. `await_wibaek_review_start`가 `status: "started"`와 `reviewId`를 반환하면 `get_wibaek_review_context`로 authoritative review context를 로드한다.
+6. 그 이후에만 `Goal Setup`, baseline, worklist, subagent lane 실행, validation, impact analysis, final report를 진행한다.
+7. wait가 `status: "timed_out"`이면 현재 turn을 종료하고 사용자가 setup을 끝낸 뒤 Continue in Codex를 누르도록 안내한다. 이 경우 terminal/chat fallback으로 전환하거나 goal을 만들지 않는다.
+
+app continuation이 이미 `reviewId`를 포함하면 새 workspace를 열지 않는다. `get_wibaek_review_context`로 context를 로드하고,
+validated target, mode, scope, `reviewDir`를 기준으로 이어간다.
+
+Codex CLI, headless run, 또는 app setup tool이 없는 host에서는 기존 terminal/chat workflow를 사용한다. 이 경로에서는
+workspace를 열거나 Start review를 기다리지 않는다.
+
 ## Goal Setup
 
 실질적인 deep review 작업 전에 `references/goal-setup.md`의 `wibaek-review-deep-scan` objective로 Codex goal을 생성하거나 호환되는 active goal을 이어받는다.
+
+app setup path에서는 사용자가 Start review를 누르고, `reviewId`로 authoritative review context를 로드하기 전에는 goal을 생성하거나 채택하지 않는다.
 
 goal을 완료하려면 6개 subagent lane의 output 또는 capability blocker가 기록되어야 하고,
 canonical candidate는 validation 및 impact analysis receipt 또는 rejected/deferred reason을 가져야 하며,

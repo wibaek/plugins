@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wibaek Review Final Report"
+  short_description: "Build the validated final review report"
+  default_prompt: "Use $wibaek-review-final-report for the reporting phase of an active Wibaek Review."
+policy:
+  allow_implicit_invocation: false
