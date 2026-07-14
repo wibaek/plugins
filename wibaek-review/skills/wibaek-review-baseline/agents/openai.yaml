@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wibaek Review Baseline"
+  short_description: "Build the review architecture baseline"
+  default_prompt: "Use $wibaek-review-baseline for the baseline phase of an active Wibaek Review."
+policy:
+  allow_implicit_invocation: false

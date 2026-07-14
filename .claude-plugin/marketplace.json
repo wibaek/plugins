@@ -8,7 +8,7 @@
     {
       "name": "wibaek-review",
       "source": "./wibaek-review",
-      "description": "Architecture-first engineering review workflows"
+      "description": "Engineering review"
     }
   ]
 }

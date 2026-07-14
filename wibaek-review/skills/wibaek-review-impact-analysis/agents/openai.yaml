@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wibaek Review Impact Analysis"
+  short_description: "Calibrate impact and finding priority"
+  default_prompt: "Use $wibaek-review-impact-analysis for the impact phase of an active Wibaek Review."
+policy:
+  allow_implicit_invocation: false

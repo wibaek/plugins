@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wibaek Review Discovery"
+  short_description: "Discover evidence-backed review candidates"
+  default_prompt: "Use $wibaek-review-discovery for the discovery phase of an active Wibaek Review."
+policy:
+  allow_implicit_invocation: false

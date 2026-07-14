@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wibaek Review Validation"
+  short_description: "Validate review candidates with evidence"
+  default_prompt: "Use $wibaek-review-validation for the validation phase of an active Wibaek Review."
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 {
   "name": "wibaek-review",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Engineering Review Workflows for Code, Architecture, and System Design",
   "author": {
     "name": "Wibaek Park",
@@ -13,24 +13,27 @@
   "keywords": [
     "code-review",
     "architecture-review",
-    "system-design",
-    "diff-review",
-    "deep-review"
+    "system-design"
   ],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Wibaek Review",
     "shortDescription": "Architecture-first engineering review workflows",
-    "longDescription": "Wibaek Review packages reusable read-only workflows for lightweight diff review, architecture-first repository and system review, deep six-subagent review, validation, impact analysis, and final review reports.",
+    "longDescription": "Wibaek Review packages reusable read-only workflows for lightweight diff review, architecture-first repository and system review, deep six-subagent review, validation, impact analysis, final review reports, and an experimental local MCP review workbench.",
     "developerName": "Wibaek Park",
     "category": "Coding",
-    "capabilities": ["Interactive", "Read"],
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
     "defaultPrompt": [
       "Run a Wibaek Review on this repository.",
       "Run a deep Wibaek Review on this repository.",
       "Run a Wibaek Review on this PR, commit, branch diff, or working-tree patch."
     ],
-    "websiteURL": "https://github.com/wibaek/skills",
+    "websiteURL": "https://github.com/wibaek/plugins",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "termsOfServiceURL": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
     "brandColor": "#A78BFA",
