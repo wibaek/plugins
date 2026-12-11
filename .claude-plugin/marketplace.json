@@ -13,7 +13,7 @@
     {
       "name": "wibaek-skills",
       "source": "./wibaek-skills",
-      "description": "REST API design, API errors, OAuth 2.0, and HeadVer releases"
+      "description": "Design REST APIs, standardize error responses, review OAuth 2.0 flows, and plan HeadVer releases."
     }
   ]
 }
