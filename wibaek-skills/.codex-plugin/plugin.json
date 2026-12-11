@@ -1,0 +1,14 @@
+{
+  "name": "wibaek-skills",
+  "version": "0.1.0",
+  "description": "Design REST APIs, standardize error responses, review OAuth 2.0 flows, plan HeadVer releases, and write Git commits and GitHub pull requests.",
+  "author": {
+    "name": "Wibaek Park"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Wibaek Skills",
+    "shortDescription": "API design, releases, commits, and pull requests",
+    "category": "Coding"
+  }
+}
