@@ -84,9 +84,9 @@ Marketplace manifest는 plugin 이름과 plugin root 경로를 연결한다.
 | 플러그인 | 구성 |
 | --- | --- |
 | `wibaek-review` | 코드 리뷰 스킬과 리뷰용 MCP 서버 |
-| `wibaek-skills` | `api-error-standard`, `headver`, `oauth2-standard`, `rest-api-guidelines` |
+| `wibaek-skills` | API 설계, 릴리스, Git 커밋과 GitHub PR 작성 스킬 |
 
-공개 기술 표준 스킬은 `wibaek-skills/skills/`에서 수정한다. 각 스킬의 참고 파일도 같은 스킬 폴더에 둔다.
+공개 스킬은 `wibaek-skills/skills/`에서 수정한다. 각 스킬의 참고 파일도 같은 스킬 폴더에 둔다.
 
 ## 업데이트 흐름
 
