@@ -14,7 +14,6 @@ branch를 review 가능한 PR로 요약한다. 추측이 아니라 git 근거로
    - base는 사용자 지시, stacked PR이면 부모 branch, 그 외에는 `gh repo view --json defaultBranchRef`의 기본 branch 순으로 정한다. 현재 branch의 tracking branch는 base가 아니다.
    - `git log --oneline origin/<base>..HEAD`, `git diff --stat origin/<base>...HEAD`와 필요한 diff로 delta를 본다.
    - `gh pr view`로 이 branch에 열린 PR이 있는지 확인한다.
-   - 관련 없는 작업이 섞여 있으면 지적하고 분리를 권한다.
 
 2. 제목을 쓴다. repository convention을 따르고, 없으면 reviewer에게 중요한 결과를 짧고 구체적으로 쓴다. repository가 쓰지 않는 prefix는 붙이지 않는다.
 
