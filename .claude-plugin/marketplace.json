@@ -9,6 +9,11 @@
       "name": "wibaek-review",
       "source": "./wibaek-review",
       "description": "Engineering review"
+    },
+    {
+      "name": "wibaek-skills",
+      "source": "./wibaek-skills",
+      "description": "REST API design, API errors, OAuth 2.0, and HeadVer releases"
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "name": "wibaek-skills",
+  "version": "0.1.0",
+  "description": "REST API design, API errors, OAuth 2.0, and HeadVer releases",
+  "author": {
+    "name": "Wibaek Park"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Wibaek Skills",
+    "shortDescription": "Engineering standards for APIs and releases",
+    "category": "Coding"
+  }
+}
