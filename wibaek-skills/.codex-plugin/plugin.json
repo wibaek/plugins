@@ -8,8 +8,9 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Wibaek Skills",
-    "shortDescription": "API design, releases, commits, and pull requests",
+    "shortDescription": "APIs, releases, commits & PRs",
     "longDescription": "Design REST APIs with consistent error responses, review OAuth 2.0 flows, and plan HeadVer releases. Use the Git workflows to write Conventional Commit messages and draft GitHub pull requests from branch changes.",
-    "category": "Coding"
+    "developerName": "Wibaek Park",
+    "category": "Developer Tools"
   }
 }
