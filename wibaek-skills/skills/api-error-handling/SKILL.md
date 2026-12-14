@@ -1,9 +1,9 @@
 ---
-name: api-error-standard
+name: api-error-handling
 description: Standardizes API error responses using RFC 9457/7807 (Problem Details). Recommends libraries and patterns for Python, JavaScript/TypeScript, and Java to return application/problem+json. Use for API error handling or when RFC 7807/9457, problem details, or standardized errors are mentioned.
 ---
 
-# API Error Standard (RFC 9457 / RFC 7807)
+# API Error Handling (RFC 9457 / RFC 7807)
 
 Standardize API errors as **Problem Details**: JSON with `type`, `title`, `status`, `detail`, `instance`, and optional extensions. Response media type: `application/problem+json`.
 

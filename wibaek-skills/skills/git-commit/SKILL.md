@@ -1,9 +1,9 @@
 ---
-name: git-commit-writer
+name: git-commit
 description: Conventional Commit 메시지를 작성한다. commit 생성, commit message 제안이 필요할 때 사용한다.
 ---
 
-# Git Commit Writer
+# Git Commit
 
 실제 git 상태를 기준으로 명확한 Conventional Commit 메시지를 작성한다. 안전한 staging, 정확한 scope, 최소한의 commit body를 우선한다.
 
