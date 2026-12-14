@@ -1,9 +1,9 @@
 ---
-name: oauth2-standard
+name: oauth2-implementation
 description: Standardizes OAuth 2.0 authentication flows per RFC 6749. Covers authorization code, implicit, resource owner password, and client credentials grants; token and authorization endpoints; client authentication; token/error response formats. Use when implementing or reviewing OAuth 2.0, authorization servers, token endpoints, or when the user mentions RFC 6749, OAuth 2.0, or OAuth flows.
 ---
 
-# OAuth 2.0 Standard (RFC 6749)
+# OAuth 2.0 Implementation (RFC 6749)
 
 Standard to follow when implementing or reviewing OAuth 2.0 authentication flows per RFC 6749.
 

@@ -1,9 +1,9 @@
 ---
-name: github-pr-writer
+name: github-pull-requests
 description: branch의 commit과 diff를 근거로 GitHub PR 제목·본문을 쓰고, 요청하면 PR을 만들거나 고친다. PR 올리기, PR 설명 작성, stacked PR에 사용한다.
 ---
 
-# GitHub PR Writer
+# GitHub Pull Requests
 
 branch를 review 가능한 PR로 요약한다. 추측이 아니라 git 근거로 쓴다.
 
