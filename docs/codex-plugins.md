@@ -88,6 +88,23 @@ Marketplace manifest는 plugin 이름과 plugin root 경로를 연결한다.
 
 공개 스킬은 `wibaek-skills/skills/`에서 수정한다. 각 스킬의 참고 파일도 같은 스킬 폴더에 둔다.
 
+## 로컬 스킬 목록 확인
+
+스킬을 추가하거나 이름을 바꾼 뒤 저장소 루트에서 다음 명령으로 이름과 개수를 확인한다. 패키지를 내려받거나 플러그인을 설치할 필요가 없다.
+
+```sh
+sh scripts/list-skills.sh
+sh scripts/list-skills.sh | wc -l
+```
+
+이 명령은 작업 트리의 `*/skills/*/SKILL.md`에서 첫 번째 YAML 헤더의 `name: skill-name`을 읽는다. 이 저장소의 소문자·숫자·하이픈 표기를 사용하며 이름이 중복되거나 헤더 형식이 맞지 않으면 실패한다.
+
+배포 전에 Skills CLI가 실제로 어떤 스킬을 찾는지 확인할 때는 아래 명령을 쓴다. 로컬 목록에는 마켓플레이스에 등록하지 않은 폴더도 포함될 수 있다.
+
+```sh
+pnpm dlx skills add . --list --agent codex --agent claude-code
+```
+
 ## 업데이트 흐름
 
 1. 해당 플러그인의 `skills/` 아래에서 스킬과 참고 파일을 수정한다.
