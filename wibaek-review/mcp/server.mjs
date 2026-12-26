@@ -193,18 +193,27 @@ function normalizeMode(value) {
   return mode;
 }
 
-async function gitMetadata(targetPath) {
+const pendingGitMetadata = new Map();
+
+function gitMetadata(targetPath) {
+  const pending = pendingGitMetadata.get(targetPath);
+  if (pending) return pending;
+  const read = readGitMetadata(targetPath).finally(() => pendingGitMetadata.delete(targetPath));
+  pendingGitMetadata.set(targetPath, read);
+  return read;
+}
+
+async function readGitMetadata(targetPath) {
   try {
-    const [rootResult, revisionResult, branchResult, subjectResult] = await Promise.all([
+    const [rootResult, branchResult, commitResult] = await Promise.all([
       execFileAsync("git", ["-C", targetPath, "rev-parse", "--show-toplevel"], { timeout: 5000 }),
-      execFileAsync("git", ["-C", targetPath, "rev-parse", "HEAD"], { timeout: 5000 }),
       execFileAsync("git", ["-C", targetPath, "branch", "--show-current"], { timeout: 5000 }),
-      execFileAsync("git", ["-C", targetPath, "log", "-1", "--pretty=%s"], { timeout: 5000 }),
+      execFileAsync("git", ["-C", targetPath, "log", "-1", "--no-show-signature", "--pretty=%H%n%s"], { timeout: 5000 }),
     ]);
     const root = rootResult.stdout.trim();
-    const revision = revisionResult.stdout.trim();
+    const [revision, ...subject] = commitResult.stdout.split("\n");
     const branch = branchResult.stdout.trim() || "detached";
-    const lastCommitSubject = subjectResult.stdout.trim();
+    const lastCommitSubject = subject.join("\n").trim();
     return {
       isGit: true,
       gitRoot: root,
@@ -215,6 +224,15 @@ async function gitMetadata(targetPath) {
     };
   } catch {
     return { isGit: false };
+  }
+}
+
+async function currentRevision(targetPath) {
+  try {
+    const { stdout } = await execFileAsync("git", ["-C", targetPath, "rev-parse", "--verify", "HEAD^{commit}"], { timeout: 5000 });
+    return stdout.trim();
+  } catch {
+    return null;
   }
 }
 
@@ -576,8 +594,8 @@ async function handleToolCall(name, args = {}, context = {}) {
         return workspaceResult(workspaceState(state, sessionId));
       }
       const timestamp = now();
-      const metadata = await gitMetadata(workspace.targetPath);
-      const shortRevision = metadata.shortRevision || "local";
+      const revision = await currentRevision(workspace.targetPath);
+      const shortRevision = revision?.slice(0, 6) || "local";
       const reviewId = `${safeSegment(shortRevision)}_${timestamp.replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z")}_${randomUUID().slice(0, 8)}`;
       const reviewDir = await createReviewDir(workspace.targetPath, reviewId);
       state.reviews[reviewId] = {
@@ -597,7 +615,7 @@ async function handleToolCall(name, args = {}, context = {}) {
         startedAt: timestamp,
         status: "running",
         targetPath: workspace.targetPath,
-        targetRevision: metadata.revision || "unversioned",
+        targetRevision: revision || "unversioned",
         updatedAt: timestamp,
         userContext: workspace.userContext,
         workspaceId: sessionId,

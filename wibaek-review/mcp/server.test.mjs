@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -110,6 +110,33 @@ async function submitWorkspace(client, workspace, { mode = workspace.mode, scope
   });
   return submitted.structuredContent.workspace;
 }
+
+test("Start reads the latest commit even if HEAD changed after setup", async () => {
+  const client = await McpClient.create();
+  try {
+    const targetPath = path.join(client.root, "repo");
+    await mkdir(targetPath);
+    const git = (...args) => execFileSync("git", ["-C", targetPath, ...args], { encoding: "utf8" }).trim();
+    git("init", "-q", "-b", "main");
+    const commit = (subject) => git(
+      "-c", "user.name=Test", "-c", "user.email=test@example.test", "-c", "core.hooksPath=/dev/null",
+      "commit", "--quiet", "--allow-empty", "--no-gpg-sign", "-m", subject,
+    );
+    commit("setup subject");
+    const workspace = await openWorkspace(client, { targetPath });
+    assert.equal(workspace.targetMetadata.revision, git("rev-parse", "HEAD"));
+    assert.equal(workspace.targetMetadata.lastCommitSubject, "setup subject");
+    assert.equal(workspace.targetMetadata.branch, "main");
+    await submitWorkspace(client, workspace);
+    commit("new revision");
+    const started = await client.callTool("start_wibaek_review", { sessionId: workspace.id });
+    const { targetRevision, reviewId } = started.structuredContent.workspace.results;
+    assert.equal(targetRevision, git("rev-parse", "HEAD"));
+    assert.ok(reviewId.startsWith(targetRevision.slice(0, 6) + "_"));
+  } finally {
+    await client.close();
+  }
+});
 
 test("awaited Start does not block app requests", async () => {
   const client = await McpClient.create();
