@@ -9,11 +9,11 @@ Codex plugin marketplace의 설치 단위는 raw skill이 아니라 plugin이다
 최소 plugin root는 보통 다음 구조를 가진다.
 
 ```text
-wibaek-review/
+wibaek-skills/
   .codex-plugin/
     plugin.json
   skills/
-    wibaek-review-scan/
+    git-commit/
       SKILL.md
 ```
 
@@ -21,9 +21,9 @@ wibaek-review/
 
 ```json
 {
-  "name": "wibaek-review",
-  "version": "0.1.0",
-  "description": "Engineering review workflows",
+  "name": "wibaek-skills",
+  "version": "2026.12.0",
+  "description": "API design, releases, commits, and pull requests",
   "skills": "./skills/"
 }
 ```
@@ -60,10 +60,10 @@ Marketplace manifest는 plugin 이름과 plugin root 경로를 연결한다.
   },
   "plugins": [
     {
-      "name": "wibaek-review",
+      "name": "wibaek-skills",
       "source": {
         "source": "local",
-        "path": "./wibaek-review"
+        "path": "./wibaek-skills"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -75,16 +75,11 @@ Marketplace manifest는 plugin 이름과 plugin root 경로를 연결한다.
 }
 ```
 
-여기서 `source.path`는 marketplace snapshot root 기준 상대 경로다. 이 저장소의 두 플러그인은 모두 로컬 경로로 등록한다.
+여기서 `source.path`는 marketplace snapshot root 기준 상대 경로다. 이 저장소에서는 `./wibaek-skills`를 등록한다.
 
 ## Repo 운영 방식
 
-`wibaek/plugins`에서 Codex와 Claude Code의 marketplace 목록과 다음 플러그인을 관리한다.
-
-| 플러그인 | 구성 |
-| --- | --- |
-| `wibaek-review` | 코드 리뷰 스킬과 리뷰용 MCP 서버 |
-| `wibaek-skills` | API 설계, 릴리스, Git 커밋과 GitHub PR 작성 스킬 |
+`wibaek/plugins`에서 Codex와 Claude Code의 marketplace 목록과 `wibaek-skills` 플러그인을 관리한다. 이 플러그인은 API 설계, 릴리스, Git 커밋과 GitHub PR 작성 스킬을 제공한다.
 
 공개 스킬은 `wibaek-skills/skills/`에서 수정한다. 각 스킬의 참고 파일도 같은 스킬 폴더에 둔다.
 
@@ -101,8 +96,8 @@ Marketplace manifest는 plugin 이름과 plugin root 경로를 연결한다.
 ```text
 jq . .agents/plugins/marketplace.json
 jq . .claude-plugin/marketplace.json
-jq . wibaek-review/.codex-plugin/plugin.json
-jq . wibaek-review/.claude-plugin/plugin.json
+jq . wibaek-skills/.codex-plugin/plugin.json
+jq . wibaek-skills/.claude-plugin/plugin.json
 ```
 
 4. `wibaek/plugins` repo를 commit/push한다.
@@ -138,11 +133,11 @@ Claude Code marketplace manifest는 repo root의 `.claude-plugin/marketplace.jso
 wibaek/plugins
   .claude-plugin/
     marketplace.json
-  wibaek-review/
+  wibaek-skills/
     .claude-plugin/
       plugin.json
     skills/
-      wibaek-review-scan/
+      git-commit/
         SKILL.md
 ```
 
