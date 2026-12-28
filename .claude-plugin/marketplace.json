@@ -6,11 +6,6 @@
   },
   "plugins": [
     {
-      "name": "wibaek-review",
-      "source": "./wibaek-review",
-      "description": "Engineering review"
-    },
-    {
       "name": "wibaek-skills",
       "source": "./wibaek-skills",
       "description": "Design REST APIs, standardize error responses, review OAuth 2.0 flows, plan HeadVer releases, and write Git commits and GitHub pull requests."
